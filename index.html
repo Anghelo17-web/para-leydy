@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Leydy 💕</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Montserrat:wght@200;300;400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --cream: #fdf6ee;
+    --blush: #f0c8c0;
+    --rose: #c9777a;
+    --deep: #7a3b3e;
+    --gold: #c9a96e;
+    --dark: #1a0e0f;
+  }
+  body { background: var(--cream); font-family: 'Montserrat', sans-serif; font-weight: 200; min-height: 100vh; overflow-x: hidden; cursor: none; }
+  .cursor { position: fixed; width: 10px; height: 10px; background: var(--rose); border-radius: 50%; pointer-events: none; z-index: 9999; mix-blend-mode: multiply; }
+  .petal { position: fixed; font-size: 1.2rem; pointer-events: none; z-index: 1; opacity: 0; animation: fall linear infinite; }
+  @keyframes fall { 0% { transform: translateY(-20px) rotate(0deg); opacity: 0.7; } 100% { transform: translateY(110vh) rotate(360deg); opacity: 0; } }
+
+  #intro { position: fixed; inset: 0; background: var(--dark); display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 100; transition: opacity 1.2s ease, visibility 1.2s ease; }
+  #intro.hidden { opacity: 0; visibility: hidden; }
+  .intro-name { font-family: 'Cormorant Garamond', serif; font-size: clamp(3rem, 12vw, 7rem); font-weight: 300; font-style: italic; color: var(--cream); letter-spacing: 0.05em; opacity: 0; transform: translateY(20px); animation: fadeUp 1.2s ease 0.3s forwards; }
+  .intro-sub { font-size: clamp(0.6rem, 2vw, 0.75rem); letter-spacing: 0.4em; text-transform: uppercase; color: var(--gold); margin-top: 1rem; opacity: 0; animation: fadeUp 1.2s ease 0.8s forwards; }
+  .open-btn { margin-top: 3rem; padding: 0.9rem 2.5rem; border: 1px solid var(--rose); background: transparent; color: var(--blush); font-family: 'Montserrat', sans-serif; font-size: 0.7rem; letter-spacing: 0.3em; text-transform: uppercase; cursor: pointer; opacity: 0; animation: fadeUp 1.2s ease 1.3s forwards; transition: background 0.4s, color 0.4s; }
+  .open-btn:hover { background: var(--rose); color: var(--cream); }
+  @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+
+  #main { opacity: 0; transition: opacity 1.5s ease; min-height: 100vh; }
+  #main.visible { opacity: 1; }
+
+  .hero { position: relative; height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; overflow: hidden; }
+  .hero-bg { position: absolute; inset: 0; background: radial-gradient(ellipse 80% 60% at 50% 40%, #f9e8e0 0%, transparent 70%), radial-gradient(ellipse 40% 40% at 20% 80%, #f5d5cc 0%, transparent 60%), radial-gradient(ellipse 40% 40% at 80% 20%, #fce8d5 0%, transparent 60%), var(--cream); }
+  .deco-line { position: absolute; background: var(--blush); opacity: 0.4; }
+  .deco-line.h { height: 1px; width: 30%; }
+  .deco-line.v { width: 1px; height: 20%; }
+  .deco-line.tl { top: 15%; left: 5%; }
+  .deco-line.tr { top: 15%; right: 5%; }
+  .deco-line.vl { top: 10%; left: 8%; }
+  .deco-line.vr { top: 10%; right: 8%; }
+  .hero-eyebrow { font-size: 0.6rem; letter-spacing: 0.5em; text-transform: uppercase; color: var(--rose); margin-bottom: 1.5rem; opacity: 0; animation: fadeUp 1s ease 0.3s forwards; }
+  .hero-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(2.5rem, 10vw, 6rem); font-weight: 300; font-style: italic; color: var(--deep); text-align: center; line-height: 1.1; opacity: 0; animation: fadeUp 1s ease 0.6s forwards; }
+  .hero-title span { display: block; font-style: normal; font-size: 0.35em; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.5rem; }
+  .scroll-hint { position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%); font-size: 0.55rem; letter-spacing: 0.4em; text-transform: uppercase; color: var(--rose); opacity: 0; animation: fadeUp 1s ease 1.5s forwards, pulse 2s ease 2.5s infinite; }
+  @keyframes pulse { 0%, 100% { opacity: 0.5; } 50% { opacity: 1; } }
+
+  .music-bar { position: fixed; bottom: 1.5rem; right: 1.5rem; z-index: 50; display: flex; align-items: center; gap: 0.8rem; background: rgba(26,14,15,0.85); backdrop-filter: blur(10px); border: 1px solid rgba(201,119,122,0.3); padding: 0.7rem 1.2rem; border-radius: 50px; opacity: 0; transition: opacity 0.8s ease; cursor: pointer; }
+  .music-bar.visible { opacity: 1; }
+  .music-bar:hover { border-color: var(--rose); }
+  .music-btn { width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--rose); background: transparent; color: var(--rose); font-size: 0.75rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0; pointer-events: none; }
+  .music-info { color: var(--cream); pointer-events: none; }
+  .music-title { font-size: 0.6rem; letter-spacing: 0.1em; display: block; }
+  .music-artist { font-size: 0.5rem; letter-spacing: 0.1em; color: var(--gold); display: block; }
+  .bars { display: flex; gap: 2px; align-items: flex-end; height: 16px; pointer-events: none; }
+  .bar { width: 3px; background: var(--rose); border-radius: 2px; animation: barAnim 0.8s ease infinite alternate; }
+  .bar:nth-child(1) { height: 6px; animation-delay: 0s; }
+  .bar:nth-child(2) { height: 10px; animation-delay: 0.15s; }
+  .bar:nth-child(3) { height: 14px; animation-delay: 0.3s; }
+  .bar:nth-child(4) { height: 8px; animation-delay: 0.45s; }
+  .bar.paused { animation-play-state: paused; }
+  @keyframes barAnim { from { transform: scaleY(0.3); } to { transform: scaleY(1); } }
+
+  .section { padding: 6rem 2rem; max-width: 700px; margin: 0 auto; text-align: center; }
+  .section-label { font-size: 0.55rem; letter-spacing: 0.5em; text-transform: uppercase; color: var(--gold); margin-bottom: 2rem; display: block; }
+  .section-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.8rem, 5vw, 3rem); font-weight: 300; font-style: italic; color: var(--deep); margin-bottom: 2rem; line-height: 1.2; }
+  .section-text { font-size: 0.82rem; line-height: 2; color: #5a3a3b; letter-spacing: 0.03em; }
+  .divider { display: flex; align-items: center; gap: 1rem; padding: 0 2rem; max-width: 500px; margin: 0 auto; }
+  .divider-line { flex: 1; height: 1px; background: var(--blush); }
+  .divider-icon { color: var(--rose); font-size: 1rem; }
+
+  .reasons { padding: 5rem 2rem; background: var(--dark); position: relative; overflow: hidden; }
+  .reasons::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 60% 60% at 50% 50%, #3a1416 0%, transparent 70%); }
+  .reasons-inner { max-width: 800px; margin: 0 auto; position: relative; z-index: 1; }
+  .reasons-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(2rem, 6vw, 3.5rem); font-weight: 300; font-style: italic; color: var(--cream); text-align: center; margin-bottom: 0.5rem; }
+  .reasons-sub { font-size: 0.55rem; letter-spacing: 0.4em; text-transform: uppercase; color: var(--gold); text-align: center; margin-bottom: 3rem; display: block; }
+  .reasons-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem; }
+  .reason-card { border: 1px solid rgba(201,119,122,0.25); padding: 2rem 1.5rem; position: relative; transition: border-color 0.3s, transform 0.3s; }
+  .reason-card:hover { border-color: var(--rose); transform: translateY(-4px); }
+  .reason-num { font-family: 'Cormorant Garamond', serif; font-size: 3rem; font-weight: 300; color: rgba(201,119,122,0.2); position: absolute; top: 0.5rem; right: 1rem; line-height: 1; }
+  .reason-text { font-size: 0.78rem; line-height: 1.8; color: #d4b0b2; letter-spacing: 0.03em; }
+
+  .finale { padding: 8rem 2rem; text-align: center; position: relative; overflow: hidden; }
+  .finale::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 70% 70% at 50% 50%, #fce8e8 0%, var(--cream) 70%); }
+  .finale-inner { position: relative; z-index: 1; }
+  .finale-big { font-family: 'Cormorant Garamond', serif; font-size: clamp(4rem, 15vw, 9rem); font-weight: 300; font-style: italic; color: var(--rose); line-height: 0.9; opacity: 0.1; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); white-space: nowrap; pointer-events: none; }
+  .finale-msg { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.5rem, 4vw, 2.5rem); font-weight: 300; font-style: italic; color: var(--deep); margin-bottom: 1.5rem; }
+  .finale-sign { font-size: 0.65rem; letter-spacing: 0.4em; text-transform: uppercase; color: var(--rose); }
+
+  .heart-burst { position: fixed; pointer-events: none; z-index: 200; font-size: 1.2rem; animation: burst 1s ease forwards; }
+  @keyframes burst { 0% { transform: translate(0,0) scale(0); opacity: 1; } 100% { transform: translate(var(--tx), var(--ty)) scale(1); opacity: 0; } }
+
+  .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.9s ease, transform 0.9s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div id="petals"></div>
+
+<!-- El MP3 debe llamarse crayola.mp3 y estar en la misma carpeta -->
+<audio id="audio" loop preload="auto">
+  <source src="crayola.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Intro -->
+<div id="intro">
+  <div class="intro-name">Leydy</div>
+  <div class="intro-sub">Tienes un mensaje especial</div>
+  <button class="open-btn" onclick="openSurprise()">Abrir ✦</button>
+</div>
+
+<!-- Main -->
+<div id="main">
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="deco-line h tl"></div>
+    <div class="deco-line h tr"></div>
+    <div class="deco-line v vl"></div>
+    <div class="deco-line v vr"></div>
+    <p class="hero-eyebrow">de Anghelo, con todo el amor</p>
+    <h1 class="hero-title"><span>para siempre</span>Mi Leydy</h1>
+    <p class="scroll-hint">↓ continúa leyendo ↓</p>
+  </section>
+
+  <div class="divider reveal"><div class="divider-line"></div><div class="divider-icon">✦</div><div class="divider-line"></div></div>
+
+  <section class="section reveal">
+    <span class="section-label">una carta de tu Anghelo</span>
+    <h2 class="section-title">Hoy quería decirte algo</h2>
+    <p class="section-text">A veces las palabras se quedan cortas para expresar lo que siento cada vez que estás cerca. No necesito un motivo especial para recordarte lo mucho que significas para mí. Solo quería que supieras que eres lo más bonito que me ha pasado, y que cada día contigo vale más que mil días sin ti.</p>
+  </section>
+
+  <div class="divider reveal"><div class="divider-line"></div><div class="divider-icon">♡</div><div class="divider-line"></div></div>
+
+  <section class="reasons">
+    <div class="reasons-inner">
+      <h2 class="reasons-title reveal">Razones para amarte</h2>
+      <span class="reasons-sub reveal">aunque hay infinitas, aquí van algunas</span>
+      <div class="reasons-grid">
+        <div class="reason-card reveal"><span class="reason-num">01</span><p class="reason-text">Por tu sonrisa, que ilumina cualquier lugar donde estés.</p></div>
+        <div class="reason-card reveal"><span class="reason-num">02</span><p class="reason-text">Por la forma en que me haces sentir especial sin esforzarte.</p></div>
+        <div class="reason-card reveal"><span class="reason-num">03</span><p class="reason-text">Por tu corazón tan grande y tan genuino.</p></div>
+        <div class="reason-card reveal"><span class="reason-num">04</span><p class="reason-text">Porque eres tú, Leydy, y eso ya es más que suficiente.</p></div>
+        <div class="reason-card reveal"><span class="reason-num">05</span><p class="reason-text">Por todos los momentos que ya vivimos y los que nos faltan.</p></div>
+        <div class="reason-card reveal"><span class="reason-num">06</span><p class="reason-text">Porque me elegiste a mí, y eso es lo más lindo que pudo pasarme.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="finale">
+    <div class="finale-big">amor</div>
+    <div class="finale-inner">
+      <p class="section-label reveal">y para terminar...</p>
+      <h2 class="finale-msg reveal">"Te quiero hoy,<br>mañana, y siempre."</h2>
+      <p class="finale-sign reveal">— con todo, tu Anghelo 💕</p>
+    </div>
+  </section>
+</div>
+
+<!-- Music bar -->
+<div class="music-bar" id="musicBar" onclick="toggleMusic()">
+  <div class="music-btn" id="playBtn">▶</div>
+  <div class="music-info">
+    <span class="music-title">Crayola</span>
+    <span class="music-artist">Danny Ocean</span>
+  </div>
+  <div class="bars">
+    <div class="bar paused"></div>
+    <div class="bar paused"></div>
+    <div class="bar paused"></div>
+    <div class="bar paused"></div>
+  </div>
+</div>
+
+<script>
+  // Cursor
+  const cursor = document.getElementById('cursor');
+  document.addEventListener('mousemove', e => {
+    cursor.style.left = e.clientX - 5 + 'px';
+    cursor.style.top = e.clientY - 5 + 'px';
+  });
+
+  // Petals
+  const petalsContainer = document.getElementById('petals');
+  const petalEmojis = ['🌸','🌺','✿','❀','🌷'];
+  function createPetal() {
+    const p = document.createElement('div');
+    p.className = 'petal';
+    p.textContent = petalEmojis[Math.floor(Math.random() * petalEmojis.length)];
+    p.style.left = Math.random() * 100 + 'vw';
+    p.style.fontSize = (0.7 + Math.random() * 0.8) + 'rem';
+    p.style.animationDuration = (6 + Math.random() * 8) + 's';
+    p.style.animationDelay = (Math.random() * 3) + 's';
+    petalsContainer.appendChild(p);
+    setTimeout(() => p.remove(), 14000);
+  }
+  setInterval(createPetal, 800);
+
+  // Abrir sorpresa y arrancar música
+  function openSurprise() {
+    document.getElementById('intro').classList.add('hidden');
+    document.getElementById('main').classList.add('visible');
+    document.getElementById('musicBar').classList.add('visible');
+
+    const audio = document.getElementById('audio');
+    audio.play().then(() => {
+      document.getElementById('playBtn').textContent = '❚❚';
+      document.querySelectorAll('.bar').forEach(b => b.classList.remove('paused'));
+      playing = true;
+    }).catch(() => {});
+
+    setTimeout(initScrollReveal, 800);
+  }
+
+  // Toggle música
+  let playing = false;
+  function toggleMusic() {
+    const audio = document.getElementById('audio');
+    const btn = document.getElementById('playBtn');
+    if (!playing) {
+      audio.play();
+      btn.textContent = '❚❚';
+      document.querySelectorAll('.bar').forEach(b => b.classList.remove('paused'));
+      playing = true;
+    } else {
+      audio.pause();
+      btn.textContent = '▶';
+      document.querySelectorAll('.bar').forEach(b => b.classList.add('paused'));
+      playing = false;
+    }
+  }
+
+  // Scroll reveal
+  function initScrollReveal() {
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.15 });
+    document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+  }
+
+  // Corazones al hacer click
+  document.addEventListener('click', e => {
+    if (e.target.closest('#intro')) return;
+    for (let i = 0; i < 5; i++) {
+      const h = document.createElement('div');
+      h.className = 'heart-burst';
+      h.textContent = ['💕','♡','❤️','🌸','✦'][Math.floor(Math.random()*5)];
+      h.style.left = e.clientX + 'px';
+      h.style.top = e.clientY + 'px';
+      const angle = Math.random() * 2 * Math.PI;
+      const dist = 40 + Math.random() * 60;
+      h.style.setProperty('--tx', Math.cos(angle) * dist + 'px');
+      h.style.setProperty('--ty', Math.sin(angle) * dist + 'px');
+      document.body.appendChild(h);
+      setTimeout(() => h.remove(), 1000);
+    }
+  });
+</script>
+</body>
+</html>
