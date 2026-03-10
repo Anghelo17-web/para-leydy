@@ -20,7 +20,6 @@
   .petal { position: fixed; font-size: 1.2rem; pointer-events: none; z-index: 1; opacity: 0; animation: fall linear infinite; }
   @keyframes fall { 0% { transform: translateY(-20px) rotate(0deg); opacity: 0.7; } 100% { transform: translateY(110vh) rotate(360deg); opacity: 0; } }
 
-  /* INTRO */
   #intro { position: fixed; inset: 0; background: var(--dark); display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 100; transition: opacity 1.2s ease, visibility 1.2s ease; }
   #intro.hidden { opacity: 0; visibility: hidden; }
   .intro-name { font-family: 'Cormorant Garamond', serif; font-size: clamp(3rem, 12vw, 7rem); font-weight: 300; font-style: italic; color: var(--cream); letter-spacing: 0.05em; opacity: 0; transform: translateY(20px); animation: fadeUp 1.2s ease 0.3s forwards; }
@@ -29,11 +28,9 @@
   .open-btn:hover { background: var(--rose); color: var(--cream); }
   @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
 
-  /* MAIN */
   #main { opacity: 0; transition: opacity 1.5s ease; min-height: 100vh; }
   #main.visible { opacity: 1; }
 
-  /* HERO */
   .hero { position: relative; height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; overflow: hidden; }
   .hero-bg { position: absolute; inset: 0; background: radial-gradient(ellipse 80% 60% at 50% 40%, #f9e8e0 0%, transparent 70%), radial-gradient(ellipse 40% 40% at 20% 80%, #f5d5cc 0%, transparent 60%), radial-gradient(ellipse 40% 40% at 80% 20%, #fce8d5 0%, transparent 60%), var(--cream); }
   .deco-line { position: absolute; background: var(--blush); opacity: 0.4; }
@@ -49,7 +46,6 @@
   .scroll-hint { position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%); font-size: 0.55rem; letter-spacing: 0.4em; text-transform: uppercase; color: var(--rose); opacity: 0; animation: fadeUp 1s ease 1.5s forwards, pulse 2s ease 2.5s infinite; }
   @keyframes pulse { 0%, 100% { opacity: 0.5; } 50% { opacity: 1; } }
 
-  /* MUSIC BAR */
   .music-bar { position: fixed; bottom: 1.5rem; right: 1.5rem; z-index: 50; display: flex; align-items: center; gap: 0.8rem; background: rgba(26,14,15,0.85); backdrop-filter: blur(10px); border: 1px solid rgba(201,119,122,0.3); padding: 0.7rem 1.2rem; border-radius: 50px; opacity: 0; transition: opacity 0.8s ease; cursor: pointer; }
   .music-bar.visible { opacity: 1; }
   .music-bar:hover { border-color: var(--rose); }
@@ -66,7 +62,6 @@
   .bar.paused { animation-play-state: paused; }
   @keyframes barAnim { from { transform: scaleY(0.3); } to { transform: scaleY(1); } }
 
-  /* SECTIONS */
   .section { padding: 6rem 2rem; max-width: 700px; margin: 0 auto; text-align: center; }
   .section-label { font-size: 0.55rem; letter-spacing: 0.5em; text-transform: uppercase; color: var(--gold); margin-bottom: 2rem; display: block; }
   .section-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.8rem, 5vw, 3rem); font-weight: 300; font-style: italic; color: var(--deep); margin-bottom: 2rem; line-height: 1.2; }
@@ -75,7 +70,6 @@
   .divider-line { flex: 1; height: 1px; background: var(--blush); }
   .divider-icon { color: var(--rose); font-size: 1rem; }
 
-  /* REASONS */
   .reasons { padding: 5rem 2rem; background: var(--dark); position: relative; overflow: hidden; }
   .reasons::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 60% 60% at 50% 50%, #3a1416 0%, transparent 70%); }
   .reasons-inner { max-width: 800px; margin: 0 auto; position: relative; z-index: 1; }
@@ -87,7 +81,6 @@
   .reason-num { font-family: 'Cormorant Garamond', serif; font-size: 3rem; font-weight: 300; color: rgba(201,119,122,0.2); position: absolute; top: 0.5rem; right: 1rem; line-height: 1; }
   .reason-text { font-size: 0.78rem; line-height: 1.8; color: #d4b0b2; letter-spacing: 0.03em; }
 
-  /* FINALE */
   .finale { padding: 8rem 2rem; text-align: center; position: relative; overflow: hidden; }
   .finale::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 70% 70% at 50% 50%, #fce8e8 0%, var(--cream) 70%); }
   .finale-inner { position: relative; z-index: 1; }
@@ -95,11 +88,9 @@
   .finale-msg { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.5rem, 4vw, 2.5rem); font-weight: 300; font-style: italic; color: var(--deep); margin-bottom: 1.5rem; }
   .finale-sign { font-size: 0.65rem; letter-spacing: 0.4em; text-transform: uppercase; color: var(--rose); }
 
-  /* HEARTS */
   .heart-burst { position: fixed; pointer-events: none; z-index: 200; font-size: 1.2rem; animation: burst 1s ease forwards; }
   @keyframes burst { 0% { transform: translate(0,0) scale(0); opacity: 1; } 100% { transform: translate(var(--tx), var(--ty)) scale(1); opacity: 0; } }
 
-  /* REVEAL */
   .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.9s ease, transform 0.9s ease; }
   .reveal.visible { opacity: 1; transform: translateY(0); }
 </style>
@@ -109,9 +100,9 @@
 <div class="cursor" id="cursor"></div>
 <div id="petals"></div>
 
-<!-- Audio -->
+<!-- El MP3 debe llamarse crayola.mp3 y estar en la misma carpeta -->
 <audio id="audio" loop preload="auto">
-  <source src="Danny Ocean - Crayola (VISUALIZER).mp3"type="audio/mpeg">
+  <source src="crayola.mp3" type="audio/mpeg">
 </audio>
 
 <!-- Intro -->
@@ -137,7 +128,7 @@
   <div class="divider reveal"><div class="divider-line"></div><div class="divider-icon">✦</div><div class="divider-line"></div></div>
 
   <section class="section reveal">
-    <span class="section-label">una carta de Anghelo</span>
+    <span class="section-label">una carta de tu Anghelo</span>
     <h2 class="section-title">Hoy quería decirte algo</h2>
     <p class="section-text">A veces las palabras se quedan cortas para expresar lo que siento cada vez que estás cerca. No necesito un motivo especial para recordarte lo mucho que significas para mí. Solo quería que supieras que eres lo más bonito que me ha pasado, y que cada día contigo vale más que mil días sin ti.</p>
   </section>
@@ -164,7 +155,7 @@
     <div class="finale-inner">
       <p class="section-label reveal">y para terminar...</p>
       <h2 class="finale-msg reveal">"Te quiero hoy,<br>mañana, y siempre."</h2>
-      <p class="finale-sign reveal">— con todo, Anghelo 💕</p>
+      <p class="finale-sign reveal">— con todo, tu Anghelo 💕</p>
     </div>
   </section>
 </div>
@@ -177,10 +168,10 @@
     <span class="music-artist">Danny Ocean</span>
   </div>
   <div class="bars">
-    <div class="bar paused" id="b1"></div>
-    <div class="bar paused" id="b2"></div>
-    <div class="bar paused" id="b3"></div>
-    <div class="bar paused" id="b4"></div>
+    <div class="bar paused"></div>
+    <div class="bar paused"></div>
+    <div class="bar paused"></div>
+    <div class="bar paused"></div>
   </div>
 </div>
 
@@ -208,15 +199,12 @@
   }
   setInterval(createPetal, 800);
 
-  // Open surprise + play music (needs user gesture)
+  // Abrir sorpresa y arrancar música
   function openSurprise() {
     document.getElementById('intro').classList.add('hidden');
-    const main = document.getElementById('main');
-    main.classList.add('visible');
-    const bar = document.getElementById('musicBar');
-    bar.classList.add('visible');
+    document.getElementById('main').classList.add('visible');
+    document.getElementById('musicBar').classList.add('visible');
 
-    // Autoplay on open (user gesture happened)
     const audio = document.getElementById('audio');
     audio.play().then(() => {
       document.getElementById('playBtn').textContent = '❚❚';
@@ -227,7 +215,7 @@
     setTimeout(initScrollReveal, 800);
   }
 
-  // Toggle music
+  // Toggle música
   let playing = false;
   function toggleMusic() {
     const audio = document.getElementById('audio');
@@ -247,16 +235,13 @@
 
   // Scroll reveal
   function initScrollReveal() {
-    const els = document.querySelectorAll('.reveal');
     const obs = new IntersectionObserver(entries => {
-      entries.forEach(e => {
-        if (e.isIntersecting) e.target.classList.add('visible');
-      });
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
     }, { threshold: 0.15 });
-    els.forEach(el => obs.observe(el));
+    document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
   }
 
-  // Hearts on click
+  // Corazones al hacer click
   document.addEventListener('click', e => {
     if (e.target.closest('#intro')) return;
     for (let i = 0; i < 5; i++) {
@@ -265,7 +250,7 @@
       h.textContent = ['💕','♡','❤️','🌸','✦'][Math.floor(Math.random()*5)];
       h.style.left = e.clientX + 'px';
       h.style.top = e.clientY + 'px';
-      const angle = (Math.random() * 360) * Math.PI / 180;
+      const angle = Math.random() * 2 * Math.PI;
       const dist = 40 + Math.random() * 60;
       h.style.setProperty('--tx', Math.cos(angle) * dist + 'px');
       h.style.setProperty('--ty', Math.sin(angle) * dist + 'px');
